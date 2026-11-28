@@ -76,7 +76,18 @@
     b.onclick = start;
     msg.appendChild(b);
   }
-
+  
+window.addEventListener('error', function (ev) {
+  var d = document.getElementById('fvErr');
+  if (!d) {
+    d = document.createElement('pre');
+    d.id = 'fvErr';
+    d.style.cssText = 'position:fixed;bottom:0;left:0;right:0;max-height:30%;overflow:auto;margin:0;padding:6px;background:#400;color:#fff;font:12px monospace;z-index:100000;white-space:pre-wrap';
+    document.body.appendChild(d);
+  }
+  d.textContent += (ev.message || ev.error) + ' @ line ' + ev.lineno + '\n';
+});
+  
   function start() {
     msg.textContent = 'Loading…';
     fetch(APP + (QS ? QS + '&' : '?') + 'api=page&fv=' + Date.now())
